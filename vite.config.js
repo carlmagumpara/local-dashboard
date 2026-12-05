@@ -10,10 +10,7 @@ export default defineConfig({
     dedupe: ['react', 'react-dom'],
   },
   optimizeDeps: {
-    // Re-scan deps on startup so a stale pre-bundle can't linger.
-    force: true,
-    // Serve React / ReactDOM raw instead of hashing them into separate
-    // pre-bundled chunks — eliminates duplicate-React dispatcher errors in dev.
-    exclude: ['react', 'react-dom'],
+    // Pre-bundle React + ReactDOM together so the dispatcher is shared.
+    include: ['react', 'react-dom', 'react-dom/client'],
   },
 })
