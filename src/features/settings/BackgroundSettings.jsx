@@ -167,8 +167,7 @@ export function BackgroundSettings({ appliedOnly = false }) {
           <Label>Presets</Label>
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
             {BACKGROUND_PRESETS.filter((p) => p.type !== 'none')
-              // Default background first choice.
-              .sort((a, b) => (a.id === DEFAULT_BACKGROUND.presetId ? -1 : b.id === DEFAULT_BACKGROUND.presetId ? 1 : 0))
+              // Keep natural order; default background sits in its 7th-choice slot.
               .map((p) => (
                 <button
                   key={p.id}

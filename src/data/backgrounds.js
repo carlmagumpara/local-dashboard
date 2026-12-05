@@ -47,7 +47,7 @@ export const BACKGROUND_POSITIONS = [
 
 export const DEFAULT_BACKGROUND = {
   type: 'preset', // none | solid | preset | image
-  presetId: 'warm',
+  presetId: 'waves',
   imageId: null,
   color: '#0f172a',
   blur: 0,
