@@ -247,6 +247,8 @@ export function createWidget(type) {
     type,
     hidden: false,
     size: def.defaultSize || 'md',
+    w: null,
+    h: null,
     settings: JSON.parse(JSON.stringify(def.defaultSettings || {})),
   }
 }

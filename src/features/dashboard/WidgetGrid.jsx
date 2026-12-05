@@ -4,9 +4,13 @@ import { getWidgetDefinition } from '../../data/widgetRegistry'
 import { WidgetCard } from './WidgetCard'
 import { LayoutGrid } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
+
+const noop = () => {}
 
 export function WidgetGrid() {
   const { widgets, reorderWidgets } = useDashboard()
+  const isMobile = useMediaQuery('(max-width: 639.98px)')
   const [draggingId, setDraggingId] = useState(null)
   const [targetId, setTargetId] = useState(null)
 
@@ -14,6 +18,7 @@ export function WidgetGrid() {
   const hiddenCount = widgets.length - visible.length
 
   const handleDrop = (overId, event) => {
+    if (isMobile) return
     const dragId = event?.dataTransfer?.getData('text/plain') || draggingId
     setDraggingId(null)
     setTargetId(null)
@@ -35,7 +40,7 @@ export function WidgetGrid() {
           <p className="text-sm text-neutral-500">No visible widgets. Add one or unhide from settings.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className={isMobile ? 'flex flex-col gap-4' : 'flex flex-wrap items-start gap-4'}>
           {visible.map((w, i) => (
             <WidgetCard
               key={w.id}
@@ -43,12 +48,14 @@ export function WidgetGrid() {
               def={getWidgetDefinition(w.type)}
               index={i}
               total={visible.length}
+              isMobile={isMobile}
+              draggable={!isMobile}
               isDragging={draggingId === w.id}
               isDragTarget={targetId === w.id && draggingId !== w.id}
-              onDragStart={(id) => setDraggingId(id)}
-              onDragOver={(id) => setTargetId(id)}
-              onDrop={handleDrop}
-              onDragEnd={() => { setDraggingId(null); setTargetId(null) }}
+              onDragStart={isMobile ? noop : (id) => setDraggingId(id)}
+              onDragOver={isMobile ? noop : (id) => setTargetId(id)}
+              onDrop={isMobile ? noop : handleDrop}
+              onDragEnd={isMobile ? noop : () => { setDraggingId(null); setTargetId(null) }}
             />
           ))}
         </div>
