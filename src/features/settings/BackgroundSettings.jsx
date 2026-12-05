@@ -166,21 +166,24 @@ export function BackgroundSettings({ appliedOnly = false }) {
         <div>
           <Label>Presets</Label>
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
-            {BACKGROUND_PRESETS.filter((p) => p.type !== 'none').map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => patch({ presetId: p.id })}
-                aria-label={`Preset ${p.name}`}
-                aria-pressed={draft.presetId === p.id}
-                className={`relative h-12 overflow-hidden rounded-lg border ${draft.presetId === p.id ? 'border-indigo-500 ring-2 ring-indigo-500/40' : 'border-neutral-200 dark:border-white/10'}`}
-                style={p.type === 'solid' ? { backgroundColor: p.color } : p.url ? { backgroundImage: `url("${p.url}")`, backgroundSize: 'cover' } : undefined}
-              >
-                {draft.presetId === p.id && (
-                  <span className="absolute top-0.5 right-0.5 rounded-full bg-indigo-500 p-0.5 text-white"><Check className="h-2.5 w-2.5" /></span>
-                )}
-              </button>
-            ))}
+            {BACKGROUND_PRESETS.filter((p) => p.type !== 'none')
+              // Default background first choice.
+              .sort((a, b) => (a.id === DEFAULT_BACKGROUND.presetId ? -1 : b.id === DEFAULT_BACKGROUND.presetId ? 1 : 0))
+              .map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => patch({ presetId: p.id })}
+                  aria-label={`Preset ${p.name}`}
+                  aria-pressed={draft.presetId === p.id}
+                  className={`relative h-12 overflow-hidden rounded-lg border ${draft.presetId === p.id ? 'border-indigo-500 ring-2 ring-indigo-500/40' : 'border-neutral-200 dark:border-white/10'}`}
+                  style={p.type === 'solid' ? { backgroundColor: p.color } : p.url ? { backgroundImage: `url("${p.url}")`, backgroundSize: 'cover' } : undefined}
+                >
+                  {draft.presetId === p.id && (
+                    <span className="absolute top-0.5 right-0.5 rounded-full bg-indigo-500 p-0.5 text-white"><Check className="h-2.5 w-2.5" /></span>
+                  )}
+                </button>
+              ))}
           </div>
         </div>
       )}

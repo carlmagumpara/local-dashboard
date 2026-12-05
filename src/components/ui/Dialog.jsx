@@ -9,9 +9,14 @@ import { Button } from './Button'
 export function Dialog({ open, onClose, title, description, children, footer, className = '', size = 'md' }) {
   const panelRef = useRef(null)
   const previouslyFocused = useRef(null)
+  // Keep the latest onClose without re-running the focus effect on every render.
+  const onCloseRef = useRef(onClose)
+  useEffect(() => {
+    onCloseRef.current = onClose
+  })
 
   useEffect(() => {
-    if (!open) return
+    if (!open) return undefined
     previouslyFocused.current = document.activeElement
     const panel = panelRef.current
     const focusables = () =>
@@ -21,14 +26,15 @@ export function Dialog({ open, onClose, title, description, children, footer, cl
           )
         : []
 
-    // Focus first element or the panel itself.
+    // Focus first element or the panel ONCE on open. Never re-focus on re-render,
+    // so controlled inputs (e.g. "Your name (for greetings)") keep focus on typing.
     const items = focusables()
     ;(items[0] || panel)?.focus()
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         e.stopPropagation()
-        onClose?.()
+        onCloseRef.current?.()
         return
       }
       if (e.key === 'Tab') {
@@ -55,9 +61,13 @@ export function Dialog({ open, onClose, title, description, children, footer, cl
     return () => {
       document.removeEventListener('keydown', onKeyDown, true)
       document.body.style.overflow = prevOverflow
+      // Restore focus only when the dialog closes / unmounts.
       previouslyFocused.current?.focus?.()
     }
-  }, [open, onClose])
+    // Run only when `open` toggles. onClose is read via ref; `settings`/re-render
+    // of children must NOT re-trigger focus stealing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
 
   if (!open) return null
 
