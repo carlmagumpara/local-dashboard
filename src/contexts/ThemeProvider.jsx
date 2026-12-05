@@ -5,11 +5,12 @@ import { useMediaQuery } from '../hooks/useMediaQuery'
 const ThemeContext = createContext(null)
 
 const THEME_KEY = 'theme'
+const DEFAULT_THEME = 'dark'
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
-    const stored = StorageService.get(THEME_KEY, 'system')
-    return ['light', 'dark', 'system'].includes(stored) ? stored : 'system'
+    const stored = StorageService.get(THEME_KEY, DEFAULT_THEME)
+    return ['light', 'dark', 'system'].includes(stored) ? stored : DEFAULT_THEME
   })
 
   const prefersDark = useMediaQuery('(prefers-color-scheme: dark)')

@@ -1,5 +1,7 @@
 import { StorageService } from '../../storage/StorageService'
 import { ImageStore } from '../../storage/ImageStore'
+import { DEFAULT_BACKGROUND } from '../../data/backgrounds'
+import { DEFAULT_SETTINGS } from '../../contexts/DashboardContext'
 
 export const BACKUP_APP = 'My Local Dashboard'
 export const BACKUP_VERSION = 1
@@ -109,4 +111,7 @@ export async function resetEverything() {
   } catch {
     /* ignore */
   }
+  // Restore defaults explicitly so reset always lands on DEFAULT_SETTINGS,
+  // including the default background (Preset, 7th choice).
+  StorageService.set('settings', { ...DEFAULT_SETTINGS, background: { ...DEFAULT_BACKGROUND } })
 }
