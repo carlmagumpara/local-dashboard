@@ -114,4 +114,6 @@ export async function resetEverything() {
   // Restore defaults explicitly so reset always lands on DEFAULT_SETTINGS,
   // including the default background (Preset, 7th choice).
   StorageService.set('settings', { ...DEFAULT_SETTINGS, background: { ...DEFAULT_BACKGROUND } })
+  // Remove all widgets on reset — start with an empty dashboard.
+  StorageService.set('widgets', [])
 }
