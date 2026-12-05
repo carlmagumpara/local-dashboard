@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 import {
   Clock, Globe, CloudSun, ListTodo, StickyNote, CalendarDays, Timer, Bookmark, Image, Quote,
-  Eraser, Flame, Cpu, Smile, Sparkles,
+  Eraser, Flame, Cpu, Smile, Sparkles, Music,
 } from 'lucide-react'
 
 import WorldClockWidget, { WorldClockSettings } from '../components/widgets/WorldClockWidget'
@@ -22,6 +22,10 @@ import GreetingWidget, { GreetingSettings } from '../components/widgets/Greeting
 const PhotoGalleryWidget = lazy(() => import('../components/widgets/PhotoGalleryWidget'))
 const PhotoGallerySettings = lazy(() =>
   import('../components/widgets/PhotoGalleryWidget').then((m) => ({ default: m.PhotoGallerySettings })),
+)
+const SpotifyNowPlayingWidget = lazy(() => import('../components/widgets/SpotifyNowPlayingWidget'))
+const SpotifyNowPlayingSettings = lazy(() =>
+  import('../components/widgets/SpotifyNowPlayingWidget').then((m) => ({ default: m.SpotifyNowPlayingSettings })),
 )
 
 export const WIDGET_CATEGORIES = ['All', 'Time', 'Weather', 'Productivity', 'Notes', 'Personal', 'Media', 'System']
@@ -151,6 +155,19 @@ export const WIDGET_REGISTRY = [
     defaultSize: 'sm',
     sizes: ['sm', 'md', 'lg'],
     defaultSettings: {},
+    canDuplicate: true,
+  },
+  {
+    type: 'spotify-now-playing',
+    name: 'Spotify Now Playing',
+    description: 'Current or last-played track with live progress and up-next (Spotify credentials).',
+    category: 'Media',
+    icon: Music,
+    Component: SpotifyNowPlayingWidget,
+    SettingsComponent: SpotifyNowPlayingSettings,
+    defaultSize: 'md',
+    sizes: ['sm', 'md', 'lg'],
+    defaultSettings: { clientId: '', clientSecret: '', refreshToken: '' },
     canDuplicate: true,
   },
   {
